@@ -1,27 +1,4 @@
-"""LW3 - Partes C, D e E: métricas da Tabela 3 a partir de um registo do lw3_gravar.py.
 
-Não precisa do ROS nem do Gazebo: lê só o CSV. Uso, dentro do contentor:
-
-    python3 ~/shared/lw3_analisar.py ~/shared/registos/C1_fechada.csv --circle C1
-    python3 ~/shared/lw3_analisar.py ~/shared/registos/nossa.csv --center 0.20 -0.15 0.22 --radius 0.05
-    python3 ~/shared/lw3_analisar.py ~/shared/registos/C1_real.csv --circle C1 --real
-
-Sem --circle nem --center/--radius, o centro e o raio são estimados a partir da
-referência gravada (ajuste de uma circunferência).
-
-Durante 'running', para cada amostra, com p = (x, y, z) e R MEDIDOS:
-    e_r      = sqrt((x - cx)^2 + (y - cy)^2) - r        erro radial
-    e_z      = z - cz                                   erro de altura
-    e_theta  = ângulo da rotação R_d^T R                erro de orientação
-    e_s      = || p(t) - p_d(t) ||                      erro de seguimento
-    dq_i                                                velocidades de junta medidas
-
-Imprime os máximos (e compara-os com os limiares P3.1-P3.3), e_r e e_z no fim de
-cada volta (análise E.1), e grava os gráficos (PNG) ao lado do CSV:
-    <nome>_cima.png    trajetória vista de cima
-    <nome>_erros.png   e_r, e_z, e_theta, e_s em função do tempo
-    <nome>_dq.png      as seis velocidades de junta em função do tempo
-"""
 
 import argparse
 import csv
